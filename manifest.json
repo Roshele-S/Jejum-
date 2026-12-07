@@ -1,0 +1,10 @@
+{
+  "name": "Jejum+ | Minha jornada",
+  "short_name": "Jejum+",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f5ff",
+  "theme_color": "#6956d9",
+  "description": "Acompanhe jejum, alimentação, hidratação, peso e medidas."
+}
