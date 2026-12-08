@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6956d9"><link rel="manifest" href="manifest.json"><title>Jejum+ | Minha jornada</title>
+<style>
+:root{--purple:#6956d9;--purple2:#8b7cf6;--pink:#ff7a9b;--lime:#c8f169;--ink:#25233a;--muted:#77758c;--bg:#f6f5ff;--card:#fff;--line:#e8e5f5;--blue:#64c8f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-rounded,system-ui,-apple-system,sans-serif}header{background:linear-gradient(135deg,#5542c6,#9078ff);color:#fff;padding:23px 18px 28px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}header:after{content:"✦";position:absolute;font-size:120px;right:16px;top:-25px;opacity:.15}header h1{margin:0;font-size:1.8rem;letter-spacing:-.5px}header p{margin:5px 0 0;opacity:.9}main{max-width:780px;margin:auto;padding:14px}.hello{display:flex;justify-content:space-between;align-items:center;gap:10px}.streak{background:#ffffff25;border:1px solid #ffffff55;padding:8px 11px;border-radius:14px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 13px}nav button{border:0;background:#fff;border-radius:13px;padding:10px 13px;color:var(--muted);font-weight:650;white-space:nowrap;box-shadow:0 2px 8px #30226b08}nav button.active{background:var(--ink);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:16px;margin-bottom:12px;box-shadow:0 5px 18px #35267d08}.hero{background:linear-gradient(145deg,#f0edff,#fff);text-align:center;padding:20px}.eyebrow{font-size:.78rem;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:1px}.clock{font-size:clamp(2.2rem,10vw,3.3rem);font-weight:850;letter-spacing:-1.5px;margin:4px 0;color:var(--purple)}h2{font-size:1.08rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 7px}.muted{color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px;border-radius:17px;background:#faf9ff;border:1px solid var(--line)}.stat .num{font-size:1.5rem;font-weight:850;letter-spacing:-.5px}.stat .label{color:var(--muted);font-size:.82rem}.btn{border:0;border-radius:14px;padding:12px 15px;font:inherit;font-weight:750;cursor:pointer;background:#eeeaff;color:var(--purple)}.primary{background:var(--purple);color:#fff;width:100%;margin-top:10px}.dark{background:var(--ink);color:#fff}.small{padding:8px 11px;font-size:.88rem}.pink{background:#fff0f4;color:#c34267}.blue{background:#eaf8ff;color:#197ca5}.lime{background:#f3fbdc;color:#496b10}label{display:block;margin:10px 0 5px;font-size:.88rem;font-weight:650;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;font:inherit;color:var(--ink)}.tabs{display:block}.hidden{display:none!important}.bar{height:10px;background:#ebe8f8;border-radius:99px;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple2),var(--pink));border-radius:99px;transition:width .25s}.waterbar span{background:linear-gradient(90deg,#64c8f2,#5e8bff)}.quote{background:linear-gradient(120deg,#fff0f5,#fff8fb);border-color:#ffdce6}.quote .emoji{font-size:1.5rem}.entry{padding:11px 0;border-bottom:1px solid var(--line)}.entry:last-child{border-bottom:0}.entrytop{display:flex;justify-content:space-between;gap:8px;align-items:start}.tag{display:inline-block;background:#f0edff;color:var(--purple);border-radius:8px;padding:4px 7px;font-size:.75rem;font-weight:750}.badge{font-size:.78rem;background:#f2fbdc;color:#4b6b13;border-radius:99px;padding:6px 9px;font-weight:750}.quickwater{display:flex;gap:8px;flex-wrap:wrap}.quickwater button{flex:1;min-width:75px}.measuregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.foot{text-align:center;color:var(--muted);font-size:.78rem;padding:12px}.note{background:#fff8e7;border:1px solid #f5e6b8;border-radius:14px;padding:11px;font-size:.85rem;color:#765b15}
+@media(max-width:460px){main{padding:11px}.card{padding:14px}.grid{gap:8px}.stat .num{font-size:1.3rem}.hello{align-items:flex-start}}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;text-transform:capitalize}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.calw{text-align:center;font-size:.72rem;color:var(--muted);font-weight:700}.calday{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 0 4px;font:inherit;font-size:.85rem;color:var(--ink);min-height:44px}.calday.tdy{border-color:var(--purple)}.calday.sel{background:var(--ink);color:#fff}.dots{display:flex;justify-content:center;gap:2px;height:7px;margin-top:3px}.dots i{width:6px;height:6px;border-radius:50%;display:block}.daychips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+</style></head>
+<body>
+<header><div class="hello"><div><h1>Jejum<span style="color:var(--lime)">+</span> ✨</h1><p>Sua jornada, no seu ritmo.</p></div><div class="streak">🔥 <span id="streak">0</span> dias</div></div></header>
+<main>
+<nav><button class="active" data-tab="hoje">🏠 Hoje</button><button data-tab="agua">💧 Água</button><button data-tab="alimentacao">🍓 Alimentação</button><button data-tab="progresso">📈 Progresso</button><button data-tab="ajustes">⚙️ Ajustes</button></nav>
+<section id="hoje" class="tab">
+<div class="card hero"><div class="eyebrow" id="fastEyebrow">SEU TEMPO DE JEJUM</div><div class="clock" id="clock">00:00:00</div><div id="fastStatus" class="muted">Você ainda não iniciou o jejum.</div><div class="bar"><span id="fastBar"></span></div><div class="muted" id="fastGoalText">Meta configurada: 16 horas</div><button class="btn primary" id="fastButton">▶ Iniciar jejum</button><div id="editFastWrap" class="hidden" style="margin-top:8px"><button class="btn small" id="editFastBtn">✏️ Editar horário de início</button><div id="editFastBox" class="hidden" style="margin-top:8px;text-align:left"><label for="editFastInput">Quando você começou o jejum?</label><input id="editFastInput" type="datetime-local"><div class="grid" style="margin-top:8px"><button class="btn primary" style="margin:0" id="editFastSave">Salvar</button><button class="btn" id="editFastCancel">Cancelar</button></div></div></div></div>
+<div class="card quote"><div class="emoji">💖 <span class="tag">LEMBRETE DO DIA</span></div><h3 id="quote">Pequenos passos também te levam longe.</h3><p class="muted">Não precisa ser perfeito. Só precisa ser possível para você.</p><button class="btn small pink" id="newQuote">✨ Outra frase</button></div>
+<div class="grid"><div class="stat"><div class="label">🍽️ Calorias hoje</div><div class="num" id="todayCalories">0</div><div class="muted">kcal registradas</div></div><div class="stat"><div class="label">💧 Água hoje</div><div class="num"><span id="waterToday">0</span> ml</div><div class="muted" id="waterProgressText">Registre seu primeiro copo</div></div><div class="stat"><div class="label">⚖️ Último peso</div><div class="num" id="lastWeight">—</div><div class="muted" id="weightDelta">Registre seu peso</div></div><div class="stat"><div class="label">📏 Medidas</div><div class="num" id="lastWaist">—</div><div class="muted">cintura mais recente</div></div></div>
+<div class="card"><h2>⏰ Sua janela de alimentação</h2><div id="windowMessage" class="muted">Configure o horário da sua janela em Ajustes.</div><p class="muted">Os avisos dependem de o app estar aberto ou de você voltar a ele. Esta versão ainda não envia notificações agendadas quando está fechado.</p></div>
+<div class="card"><h2>🎯 Missões de hoje</h2><div id="missions"></div></div>
+</section>
+
+<section id="agua" class="tab hidden">
+<div class="card"><h2>💧 Hidratação em modo jogo</h2><p class="muted">Cada registro soma pontos. Você está construindo consistência, não competindo com ninguém.</p><div class="stat"><div class="label">Água registrada hoje</div><div class="num"><span id="waterBig">0</span> ml</div><div class="bar waterbar"><span id="waterBar"></span></div><div class="muted" id="waterGoalText">Meta pessoal configurada: 2000 ml</div></div><h3 style="margin-top:15px">Adicionar água</h3><div class="quickwater"><button class="btn blue" data-water="150">🥛 +150 ml</button><button class="btn blue" data-water="250">💧 +250 ml</button><button class="btn blue" data-water="500">🧴 +500 ml</button></div><label for="waterCustom">Outra quantidade (ml)</label><div class="grid"><input id="waterCustom" type="number" min="1" placeholder="Ex.: 350"><button class="btn primary" style="margin:0" id="addCustomWater">Adicionar</button></div><div class="grid" style="margin-top:12px"><div class="stat"><div class="label">⭐ Pontos de hidratação</div><div class="num" id="waterPoints">0</div></div><div class="stat"><div class="label">🏆 Nível atual</div><div class="num" id="waterLevel">Semente</div></div></div><div id="waterHistory" class="muted" style="margin-top:12px"></div></div>
+<div class="note">A meta de água é configurável e não é uma prescrição médica. Necessidades variam com clima, atividade física e condições de saúde. Não force grandes volumes rapidamente.</div>
+</section>
+
+<section id="alimentacao" class="tab hidden">
+<div class="card"><h2>📅 Cardápio da semana</h2><p class="muted">Monte um cardápio base que se repete toda semana. Toque no dia para editar.</p><div class="daychips" id="menuDays"></div><label for="menuCafe">☕ Café da manhã</label><input id="menuCafe" placeholder="Ex.: ovos mexidos e fruta"><label for="menuAlmoco">🍲 Almoço</label><input id="menuAlmoco" placeholder="Ex.: frango, arroz e salada"><label for="menuLanche">🍎 Lanche</label><input id="menuLanche" placeholder="Ex.: iogurte"><label for="menuJantar">🌙 Jantar</label><input id="menuJantar" placeholder="Ex.: omelete e legumes"><div id="menuOverview" style="margin-top:12px"></div></div>
+<div class="card"><h2>🛒 Lista de compras</h2><div class="grid" style="grid-template-columns:1fr auto"><input id="shopInput" placeholder="Ex.: 12 ovos"><button class="btn primary" style="margin:0;width:auto" id="shopAdd">Adicionar</button></div><div id="shopList" style="margin-top:8px"></div><button class="btn small pink" id="shopClear">Limpar itens marcados</button></div>
+<div class="card"><h2>🍓 Registrar o que comeu</h2><label for="foodName">Alimento ou refeição</label><input id="foodName" placeholder="Ex.: ovos mexidos com queijo"><div class="grid"><div><label for="foodType">Refeição</label><select id="foodType"><option>Almoço</option><option>Jantar</option><option>Café da manhã</option><option>Lanche</option><option>Outra</option></select></div><div><label for="foodGrams">Quantidade (g)</label><input id="foodGrams" type="number" min="1" placeholder="200"></div></div><div class="grid"><div><label for="foodKcal100">kcal por 100 g</label><input id="foodKcal100" type="number" min="0" placeholder="165"></div><div><label for="foodProtein">Proteína (g)</label><input id="foodProtein" type="number" min="0" value="0"></div></div><div class="grid"><div><label for="foodCarbs">Carboidratos (g)</label><input id="foodCarbs" type="number" min="0" value="0"></div><div><label for="foodFat">Gorduras (g)</label><input id="foodFat" type="number" min="0" value="0"></div></div><label for="foodNotes">Observações</label><textarea id="foodNotes" rows="2" placeholder="Marca, preparo ou ingredientes"></textarea><button class="btn primary" id="saveFood">Salvar refeição</button><p class="muted">Calorias = gramas × kcal por 100 g ÷ 100. Confira rótulos ou uma base nutricional; valores estimados podem variar.</p></div>
+<div class="card"><h2>📚 Minhas receitas</h2><label for="recipeName">Nome da receita</label><input id="recipeName" placeholder="Ex.: omelete recheada"><label for="recipeIngredients">Ingredientes e quantidades</label><textarea id="recipeIngredients" rows="3" placeholder="2 ovos (100 g), queijo 30 g..."></textarea><div class="grid"><div><label for="recipeKcal">Calorias totais (kcal)</label><input id="recipeKcal" type="number" min="0" placeholder="420"></div><div><label for="recipeServings">Porções</label><input id="recipeServings" type="number" min="1" value="1"></div></div><label for="recipeSteps">Modo de preparo</label><textarea id="recipeSteps" rows="2"></textarea><button class="btn primary" id="saveRecipe">Salvar receita</button><div id="recipesList" style="margin-top:10px"></div></div>
+<div class="card"><h2>🧾 O que comi</h2><div id="foodList" class="muted"></div></div>
+</section>
+
+<section id="progresso" class="tab hidden">
+<div class="card"><h2>🗓️ Histórico em calendário</h2><div class="calhead"><button class="btn small" id="calPrev">‹</button><b id="calTitle"></b><button class="btn small" id="calNext">›</button></div><div class="calgrid" id="calGrid"></div><div class="muted" style="margin-top:8px;font-size:.8rem">🟣 jejum · 🔵 meta de água · 🩷 refeição registrada</div><div id="calDetail"></div></div>
+<div class="card"><h2>⚖️ Peso ao longo do tempo</h2><p class="muted">Registre em condições semelhantes e observe tendências, não oscilações isoladas.</p><div class="grid"><div><label for="weightInput">Peso (kg)</label><input id="weightInput" type="number" step=".1" min="20" max="400" placeholder="Ex.: 94.5"></div><div><label for="weightDate">Data</label><input id="weightDate" type="date"></div></div><button class="btn primary" id="saveWeight">Registrar peso</button><div id="weightHistory"></div></div>
+<div class="card"><h2>📏 Medidas corporais</h2><p class="muted">Use centímetros. Deixe em branco o que não mediu.</p><div class="measuregrid"><div><label for="waist">Cintura (cm)</label><input id="waist" type="number" step=".1" placeholder="—"></div><div><label for="hip">Quadril (cm)</label><input id="hip" type="number" step=".1" placeholder="—"></div><div><label for="chest">Tórax/busto (cm)</label><input id="chest" type="number" step=".1" placeholder="—"></div><div><label for="arm">Braço (cm)</label><input id="arm" type="number" step=".1" placeholder="—"></div><div><label for="thigh">Coxa (cm)</label><input id="thigh" type="number" step=".1" placeholder="—"></div><div><label for="neck">Pescoço (cm)</label><input id="neck" type="number" step=".1" placeholder="—"></div></div><label for="measureDate">Data da medição</label><input id="measureDate" type="date"><button class="btn primary" id="saveMeasure">Salvar medidas</button><div id="measureHistory"></div></div>
+<div class="card"><h2>🏅 Conquistas</h2><div id="achievements"></div></div>
+</section>
+
+<section id="ajustes" class="tab hidden">
+<div class="card"><h2>⚙️ Sua rotina</h2><div class="grid"><div><label for="fastGoal">Meta de jejum (horas)</label><input id="fastGoal" type="number" min="1" max="48" value="16"></div><div><label for="calorieGoal">Meta de calorias (kcal)</label><input id="calorieGoal" type="number" min="500" max="6000" value="1800"></div><div><label for="windowStart">Início da janela alimentar</label><input id="windowStart" type="time" value="12:00"></div><div><label for="windowEnd">Fim da janela alimentar</label><input id="windowEnd" type="time" value="20:00"></div><div><label for="waterGoal">Meta de água (ml)</label><input id="waterGoal" type="number" min="250" max="6000" step="250" value="2000"></div><div><label for="reminderMinutes">Aviso antes da janela (min)</label><select id="reminderMinutes"><option value="5">5 minutos</option><option value="15" selected>15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></div></div><button class="btn primary" id="saveSettings">Salvar configurações</button></div>
+<div class="card"><h2>🔔 Alertas motivacionais</h2><p class="muted">Ative para receber alertas do navegador enquanto o app estiver aberto. Alertas agendados com o app fechado exigem uma versão Android com notificações locais.</p><button class="btn" id="enableNotifications">Ativar notificações</button><div id="notifyStatus" class="muted" style="margin-top:8px"></div><label><input id="motivationOn" type="checkbox" style="width:auto"> Mostrar frase motivacional de tempos em tempos</label><label><input id="windowAlertOn" type="checkbox" style="width:auto"> Avisar quando a janela de alimentação estiver próxima</label></div>
+<div class="card"><h2>🔐 Backup dos seus dados</h2><p class="muted">Tudo fica no armazenamento deste navegador. Exporte backup regularmente e guarde-o em local privado.</p><button class="btn" id="export">Exportar backup JSON</button><label for="import">Importar backup JSON</label><input type="file" id="import" accept=".json,application/json"><button class="btn pink" id="clear">Apagar todos os dados</button></div>
+<div class="note">O app é um organizador pessoal, não um dispositivo médico. Jejum prolongado e metas restritivas não são adequados para todo mundo; ajuste a rotina com orientação profissional quando necessário.</div>
+</section>
+<div class="foot">Feito para você 💜 · Português do Brasil · Dados guardados no aparelho</div>
+</main>
+<script>
+const KEY='jejumPlusV2';
+const defaultDB={meals:[],fasts:[],recipes:[],weights:[],measures:[],water:[],fastStart:null,fastGoal:16,calorieGoal:1800,waterGoal:2000,windowStart:'12:00',windowEnd:'20:00',reminderMinutes:15,motivationOn:true,windowAlertOn:true,alertKeys:[],waterStreak:0};
+function load(){try{return {...defaultDB,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return {...defaultDB}}}
+let db=load();const $=id=>document.getElementById(id);const today=()=>new Date().toLocaleDateString('sv-SE');const localDT=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};const fmt=s=>new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});const dayOf=s=>new Date(s).toLocaleDateString('sv-SE');
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function todayMeals(){return db.meals.filter(x=>dayOf(x.date)===today())}
+function waterToday(){return db.water.filter(x=>x.date.slice(0,10)===today()).reduce((s,x)=>s+x.ml,0)}
+const quotes=['Pequenos passos também te levam longe. 🌱','Você merece cuidado, não cobrança. 💜','Consistência é voltar a tentar, sem culpa. ✨','Seu progresso não precisa ser perfeito para ser real. 🌈','Uma escolha de cada vez. Você está construindo hábitos. 💪','Respira. Você não precisa resolver tudo hoje. 🌷','Celebre o que você conseguiu fazer, mesmo que pareça pequeno. 🎉','Seu corpo merece respeito em todas as fases. 💖','Pausa também faz parte do progresso. ☁️','Você está aprendendo a cuidar de si, um dia por vez. 🌟'];
+function quote(){ $('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)] }
+function render(){
+ const meals=todayMeals(),water=waterToday(),lastW=db.weights.at(-1),prevW=db.weights.at(-2),lastM=db.measures.at(-1);
+ $('todayCalories').textContent=Math.round(meals.reduce((s,x)=>s+x.kcal,0));
+ $('waterToday').textContent=water;$('waterBig').textContent=water;$('waterProgressText').textContent=Math.min(100,Math.round(water/db.waterGoal*100))+'% da meta';$('waterGoalText').textContent='Meta pessoal configurada: '+db.waterGoal+' ml';$('waterBar').style.width=Math.min(100,water/db.waterGoal*100)+'%';
+ $('waterPoints').textContent=Math.floor(water/250)*10;$('waterLevel').textContent=water>=db.waterGoal*1.5?'Lenda 💎':water>=db.waterGoal?'Hidratada 🏆':water>=db.waterGoal*.5?'Exploradora 🚀':'Semente 🌱';
+ $('lastWeight').textContent=lastW?lastW.kg.toFixed(1)+' kg':'—';$('weightDelta').textContent=lastW?(prevW?(lastW.kg-prevW.kg>0?'+':'')+(lastW.kg-prevW.kg).toFixed(1)+' kg desde o registro anterior':'Último registro: '+lastW.date):'Registre seu peso';
+ $('lastWaist').textContent=lastM&&lastM.waist?lastM.waist+' cm':'—';
+ $('fastGoalText').textContent='Meta configurada: '+db.fastGoal+' horas';
+ $('fastStatus').textContent=db.fastStart?'Iniciado em '+fmt(db.fastStart):'Você ainda não iniciou o jejum.';$('fastButton').textContent=db.fastStart?'■ Encerrar jejum':'▶ Iniciar jejum';
+ if(db.fastStart){let hrs=(Date.now()-new Date(db.fastStart))/36e5;$('fastBar').style.width=Math.min(100,hrs/db.fastGoal*100)+'%';$('fastEyebrow').textContent=hrs>=db.fastGoal?'META DE JEJUM ALCANÇADA 🎉':'SEU TEMPO DE JEJUM'}else{$('fastBar').style.width='0%';$('fastEyebrow').textContent='SEU TEMPO DE JEJUM'}
+ const ws=windowInfo();$('windowMessage').textContent=ws.text;
+ $('missions').innerHTML=`<div class="entry">💧 Hidratação <span class="badge">${water>=db.waterGoal?'Concluída! 🏆':Math.round(water/db.waterGoal*100)+'%'}</span><div class="bar waterbar"><span style="width:${Math.min(100,water/db.waterGoal*100)}%"></span></div></div><div class="entry">🍽️ Registrar uma refeição <span class="badge">${meals.length?'Concluída!':'Pendente'}</span></div><div class="entry">⚖️ Cuidar do acompanhamento <span class="badge">${db.weights.some(x=>x.date===today())?'Concluída!':'Opcional'}</span></div>`;
+ $('foodList').innerHTML=db.meals.length?[...db.meals].reverse().map(m=>`<div class="entry"><b>${esc(m.name)}</b> · ${Math.round(m.kcal)} kcal<div class="muted">${esc(m.type)} · ${fmt(m.date)} · ${m.grams||'—'} g</div>${m.notes?'<div class="muted">'+esc(m.notes)+'</div>':''}</div>`).join(''):'Nenhuma refeição registrada.';
+ $('recipesList').innerHTML=db.recipes.length?db.recipes.map((r,i)=>`<div class="entry"><b>${esc(r.name)}</b><div>${Math.round(r.kcal)} kcal total · ${Math.round(r.kcal/r.servings)} kcal/porção</div><div class="muted">${esc(r.ingredients)}</div><p>${esc(r.steps)}</p><button class="btn small" onclick="useRecipe(${i})">Registrar porção</button> <button class="btn small pink" onclick="delRecipe(${i})">Excluir</button></div>`).join(''):'<p class="muted">Cadastre suas receitas favoritas.</p>';
+ $('weightHistory').innerHTML=db.weights.length?[...db.weights].reverse().map(w=>`<div class="entry"><b>${w.kg.toFixed(1)} kg</b><div class="muted">${w.date}</div></div>`).join(''):'<p class="muted">Seus registros de peso aparecerão aqui.</p>';
+ $('measureHistory').innerHTML=db.measures.length?[...db.measures].reverse().map(m=>`<div class="entry"><b>Medidas · ${m.date}</b><div class="muted">${Object.entries(m).filter(([k,v])=>!['date'].includes(k)&&v).map(([k,v])=>({waist:'Cintura',hip:'Quadril',chest:'Tórax/busto',arm:'Braço',thigh:'Coxa',neck:'Pescoço'}[k])+': '+v+' cm').join(' · ')}</div></div>`).join(''):'<p class="muted">Suas medidas aparecerão aqui.</p>';
+ $('waterHistory').innerHTML=db.water.filter(x=>x.date.slice(0,10)===today()).length?'<b>Registros de hoje</b>'+db.water.filter(x=>x.date.slice(0,10)===today()).slice().reverse().map(x=>`<div class="entry">💧 ${x.ml} ml <span class="muted">${fmt(x.date)}</span></div>`).join(''):'Nenhum copo registrado ainda.';
+ $('achievements').innerHTML=`<div class="entry">🌱 Primeiro gole ${db.water.length?'🏅 desbloqueado':'🔒 registre água'}</div><div class="entry">💧 Meta de hidratação ${water>=db.waterGoal?'🏆 desbloqueada':'🔒 '+Math.max(0,db.waterGoal-water)+' ml para a meta'}</div><div class="entry">⚖️ Primeiro registro de peso ${db.weights.length?'🏅 desbloqueado':'🔒 registre seu peso'}</div><div class="entry">📏 Primeira medição ${db.measures.length?'🏅 desbloqueada':'🔒 registre suas medidas'}</div><div class="entry">🍓 Primeira receita ${db.recipes.length?'🏅 desbloqueada':'🔒 cadastre uma receita'}</div>`;
+ $('fastGoal').value=db.fastGoal;$('calorieGoal').value=db.calorieGoal;$('waterGoal').value=db.waterGoal;$('windowStart').value=db.windowStart;$('windowEnd').value=db.windowEnd;$('reminderMinutes').value=db.reminderMinutes;$('motivationOn').checked=db.motivationOn;$('windowAlertOn').checked=db.windowAlertOn;
+}
+function windowInfo(){let now=new Date(),cur=now.getHours()*60+now.getMinutes(),[sh,sm]=db.windowStart.split(':').map(Number),[eh,em]=db.windowEnd.split(':').map(Number),start=sh*60+sm,end=eh*60+em;if(cur>=start&&cur<end)return {text:'Sua janela alimentar está aberta agora ('+db.windowStart+'–'+db.windowEnd+'). Faça escolhas que respeitem sua fome e suas necessidades.'};let diff=(start-cur+1440)%1440;if(diff<=db.reminderMinutes)return {text:'⏰ Sua janela de alimentação está próxima! Começa às '+db.windowStart+'.'};if(cur<start)return {text:'Próxima janela alimentar: '+db.windowStart+'–'+db.windowEnd+'. Faltam cerca de '+Math.floor(diff/60)+' h e '+diff%60+' min.'};return {text:'Sua próxima janela alimentar começa amanhã às '+db.windowStart+'.'}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));render()});
+$('fastButton').onclick=()=>{if(!db.fastStart)db.fastStart=new Date().toISOString();else{let end=new Date().toISOString(),hours=(new Date(end)-new Date(db.fastStart))/36e5;db.fasts.push({start:db.fastStart,end,hours});db.fastStart=null}save()};
+function addWater(ml){if(!Number.isFinite(ml)||ml<=0||ml>3000){alert('Informe uma quantidade entre 1 e 3000 ml por registro.');return}db.water.push({ml,date:new Date().toISOString()});save();if(waterToday()>=db.waterGoal)alert('🏆 Meta de água alcançada! Mandou bem. Continue respeitando sua sede.')}
+document.querySelectorAll('[data-water]').forEach(b=>b.onclick=()=>addWater(+b.dataset.water));$('addCustomWater').onclick=()=>{addWater(+$('waterCustom').value);$('waterCustom').value=''};
+$('saveFood').onclick=()=>{let name=$('foodName').value.trim(),grams=+$('foodGrams').value,k100=+$('foodKcal100').value;if(!name||grams<=0||$('foodKcal100').value===''){alert('Preencha alimento, quantidade e kcal por 100 g.');return}db.meals.push({name,grams,kcal:grams*k100/100,type:$('foodType').value,date:new Date().toISOString(),protein:+$('foodProtein').value||0,carbs:+$('foodCarbs').value||0,fat:+$('foodFat').value||0,notes:$('foodNotes').value});save();['foodName','foodGrams','foodKcal100','foodNotes'].forEach(id=>$(id).value='');$('foodProtein').value=$('foodCarbs').value=$('foodFat').value='0'};
+$('saveRecipe').onclick=()=>{let name=$('recipeName').value.trim(),kcal=+$('recipeKcal').value,servings=Math.max(1,+$('recipeServings').value||1);if(!name||$('recipeKcal').value===''||kcal<0){alert('Informe o nome e as calorias totais.');return}db.recipes.push({name,kcal,servings,ingredients:$('recipeIngredients').value,steps:$('recipeSteps').value});save();['recipeName','recipeKcal','recipeIngredients','recipeSteps'].forEach(id=>$(id).value='')};
+window.useRecipe=i=>{let r=db.recipes[i];db.meals.push({name:r.name+' (1 porção)',grams:0,kcal:r.kcal/r.servings,type:'Refeição',date:new Date().toISOString(),notes:'Registrado de Minhas receitas'});save()};
+window.delRecipe=i=>{if(confirm('Excluir esta receita?')){db.recipes.splice(i,1);save()}};
+$('weightDate').value=$('measureDate').value=today();$('saveWeight').onclick=()=>{let kg=+$('weightInput').value;if(kg<20||kg>400){alert('Informe um peso válido em kg.');return}db.weights.push({kg,date:$('weightDate').value||today()});db.weights.sort((a,b)=>a.date.localeCompare(b.date));save();$('weightInput').value=''};
+$('saveMeasure').onclick=()=>{let m={date:$('measureDate').value||today()};[['waist','waist'],['hip','hip'],['chest','chest'],['arm','arm'],['thigh','thigh'],['neck','neck']].forEach(([id,k])=>{let v=$(id).value;if(v!==''&&+v>0)m[k]=+v});if(Object.keys(m).length===1){alert('Preencha pelo menos uma medida.');return}db.measures.push(m);db.measures.sort((a,b)=>a.date.localeCompare(b.date));save();['waist','hip','chest','arm','thigh','neck'].forEach(id=>$(id).value='')};
+$('saveSettings').onclick=()=>{db.fastGoal=Math.min(48,Math.max(1,+$('fastGoal').value||16));db.calorieGoal=Math.min(6000,Math.max(500,+$('calorieGoal').value||1800));db.waterGoal=Math.min(6000,Math.max(250,+$('waterGoal').value||2000));db.windowStart=$('windowStart').value||'12:00';db.windowEnd=$('windowEnd').value||'20:00';db.reminderMinutes=+$('reminderMinutes').value||15;db.motivationOn=$('motivationOn').checked;db.windowAlertOn=$('windowAlertOn').checked;save();alert('Configurações salvas!')};
+$('newQuote').onclick=quote;
+$('enableNotifications').onclick=async()=>{if(!('Notification'in window)){$('notifyStatus').textContent='Este navegador não oferece notificações.';return}let p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Notificações permitidas. Os avisos funcionam enquanto o app estiver aberto.':'Permissão não concedida.'};
+let lastMinute='';
+function alerts(){let now=new Date(),key=now.toLocaleDateString('sv-SE')+'-'+now.getHours()+':'+now.getMinutes();if(key===lastMinute)return;lastMinute=key;let [h,m]=db.windowStart.split(':').map(Number),target=h*60+m,cur=now.getHours()*60+now.getMinutes(),delta=target-cur;if(db.windowAlertOn&&delta===db.reminderMinutes)notify('⏰ Sua janela está chegando',`Sua janela alimentar começa às ${db.windowStart}. Prepare-se com tranquilidade.`);if(db.motivationOn&&now.getMinutes()===0&&now.getHours()===10)notify('💜 Um lembrete para você',quotes[Math.floor(Math.random()*quotes.length)])}
+function notify(title,body){if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body});else if(title.startsWith('⏰')){let el=$('windowMessage');el.textContent='⏰ '+body;}}
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jejum-plus-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)};
+$('import').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.meals)||!Array.isArray(x.weights)||!Array.isArray(x.water))throw Error();if(confirm('Substituir os dados atuais pelo backup?')){db={...defaultDB,...x};save();alert('Backup restaurado!')}}catch{alert('Arquivo inválido ou incompatível.')}e.target.value=''};
+$('clear').onclick=()=>{if(confirm('Apagar todos os dados? Esta ação não pode ser desfeita.')){localStorage.removeItem(KEY);db={...defaultDB};save()}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+quote();render();setInterval(()=>{if(db.fastStart){let s=Math.max(0,Math.floor((Date.now()-new Date(db.fastStart))/1000));$('clock').textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}else $('clock').textContent='00:00:00';$('windowMessage').textContent=windowInfo().text;alerts()},1000);
+/* ===== JEJUM+ · NOVOS RECURSOS ===== */
+(function(){
+db.menu=db.menu||{};db.shopping=db.shopping||[];
+const persist=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const DAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DAYS_FULL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const MEALS=[['cafe','menuCafe','☕'],['almoco','menuAlmoco','🍲'],['lanche','menuLanche','🍎'],['jantar','menuJantar','🌙']];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
+
+/* --- Editar início do jejum --- */
+$('editFastBtn').onclick=()=>{
+  const d=new Date(db.fastStart);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  $('editFastInput').value=d.toISOString().slice(0,16);
+  $('editFastInput').max=localDT();
+  $('editFastBox').classList.remove('hidden');
+};
+$('editFastCancel').onclick=()=>$('editFastBox').classList.add('hidden');
+$('editFastSave').onclick=()=>{
+  const v=$('editFastInput').value;
+  if(!v)return alert('Escolha a data e a hora.');
+  const d=new Date(v);
+  if(d>new Date())return alert('O início não pode estar no futuro.');
+  db.fastStart=d.toISOString();
+  $('editFastBox').classList.add('hidden');
+  save();
+};
+
+/* --- Calendário --- */
+let calMonth=new Date();calMonth.setDate(1);let calSel=today(),calSig='';
+function fastsByDay(){
+  const out={};
+  const add=(day,o)=>{(out[day]=out[day]||[]).push(o)};
+  (db.fasts||[]).forEach(f=>{
+    const s=f.start||f.startedAt||f.begin||f.inicio,e=f.end||f.endedAt||f.finish||f.fim;
+    if(!s)return;
+    const h=e?(new Date(e)-new Date(s))/36e5:(f.hours??f.horas??null);
+    add(dayOf(e||s),{s,e,h});
+  });
+  if(db.fastStart)add(dayOf(db.fastStart),{s:db.fastStart,e:null,h:null});
+  return out;
+}
+function renderCalendar(){
+  const sig=JSON.stringify([calMonth.getTime(),calSel,db.fasts,db.fastStart,db.meals.length,db.water.length,db.weights.length,db.measures.length,db.waterGoal,today()]);
+  if(sig===calSig)return;calSig=sig;
+  const fd=fastsByDay(),wd={},md={};
+  db.water.forEach(x=>{const k=x.date.slice(0,10);wd[k]=(wd[k]||0)+x.ml});
+  db.meals.forEach(m=>{const k=dayOf(m.date);(md[k]=md[k]||[]).push(m)});
+  const y=calMonth.getFullYear(),m=calMonth.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+  $('calTitle').textContent=calMonth.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  let h=DAYS.map(d=>`<div class="calw">${d}</div>`).join('')+'<div></div>'.repeat(first);
+  for(let d=1;d<=n;d++){
+    const k=ymd(y,m,d);
+    h+=`<button class="calday${k===today()?' tdy':''}${k===calSel?' sel':''}" data-day="${k}">${d}<span class="dots">${fd[k]?'<i style="background:#6956d9"></i>':''}${(wd[k]||0)>=db.waterGoal?'<i style="background:#64c8f2"></i>':''}${md[k]?'<i style="background:#ff7a9b"></i>':''}</span></button>`;
+  }
+  $('calGrid').innerHTML=h;
+  const meals=md[calSel]||[],f=fd[calSel]||[],w=db.weights.filter(x=>x.date===calSel),ms=db.measures.filter(x=>x.date===calSel);
+  const [yy,mm,dd]=calSel.split('-');
+  let det=`<h3 style="margin-top:14px">${dd}/${mm}/${yy}</h3>`;
+  det+=f.map(x=>`<div class="entry">⏱️ Jejum: ${fmt(x.s)}${x.e?' → '+fmt(x.e):' (em andamento)'}${x.h!=null&&isFinite(x.h)?' · '+Number(x.h).toFixed(1)+' h':''}</div>`).join('');
+  det+=`<div class="entry">💧 Água: ${wd[calSel]||0} ml${(wd[calSel]||0)>=db.waterGoal?' 🏆':''}</div>`;
+  if(meals.length)det+=`<div class="entry">🍽️ ${Math.round(meals.reduce((s,x)=>s+x.kcal,0))} kcal · ${meals.map(x=>esc(x.name)).join(', ')}</div>`;
+  if(w.length)det+=`<div class="entry">⚖️ Peso: ${w.map(x=>x.kg.toFixed(1)+' kg').join(', ')}</div>`;
+  if(ms.length)det+=`<div class="entry">📏 Medidas registradas</div>`;
+  $('calDetail').innerHTML=det;
+}
+$('calGrid').onclick=e=>{const b=e.target.closest('[data-day]');if(b){calSel=b.dataset.day;renderCalendar()}};
+$('calPrev').onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);renderCalendar()};
+$('calNext').onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1);renderCalendar()};
+
+/* --- Cardápio da semana --- */
+let menuDay=new Date().getDay();
+function renderMenuDays(){
+  $('menuDays').innerHTML=DAYS.map((d,i)=>`<button class="btn small${i===menuDay?' dark':''}" data-md="${i}">${d}</button>`).join('');
+}
+function loadMenuInputs(){
+  const o=(db.menu=db.menu||{})[menuDay]||{};
+  MEALS.forEach(([k,id])=>{$(id).value=o[k]||''});
+}
+function renderMenuOverview(){
+  db.menu=db.menu||{};
+  const rows=DAYS_FULL.map((name,i)=>{
+    const o=db.menu[i]||{};
+    const parts=MEALS.filter(([k])=>o[k]).map(([k,,ico])=>ico+' '+esc(o[k]));
+    return parts.length?`<div class="entry"><b>${name}</b><div class="muted">${parts.join(' · ')}</div></div>`:'';
+  }).join('');
+  $('menuOverview').innerHTML=rows?'<h3>Resumo da semana</h3>'+rows:'<p class="muted">Seu cardápio da semana aparecerá aqui.</p>';
+}
+$('menuDays').onclick=e=>{const b=e.target.closest('[data-md]');if(b){menuDay=+b.dataset.md;renderMenuDays();loadMenuInputs()}};
+MEALS.forEach(([k,id])=>{
+  $(id).oninput=()=>{
+    db.menu=db.menu||{};
+    (db.menu[menuDay]=db.menu[menuDay]||{})[k]=$(id).value;
+    persist();renderMenuOverview();
+  };
+});
+
+/* --- Lista de compras --- */
+function renderShop(){
+  db.shopping=db.shopping||[];
+  $('shopList').innerHTML=db.shopping.length?db.shopping.map((it,i)=>`<div class="entry entrytop"><label style="margin:0;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" style="width:auto" ${it.done?'checked':''} data-sc="${i}"><span style="${it.done?'text-decoration:line-through;opacity:.55':''}">${esc(it.text)}</span></label><button class="btn small pink" data-sd="${i}">✕</button></div>`).join(''):'<p class="muted">Sua lista está vazia.</p>';
+}
+function addShop(){
+  const t=$('shopInput').value.trim();if(!t)return;
+  db.shopping=db.shopping||[];db.shopping.push({text:t,done:false});
+  $('shopInput').value='';save();
+}
+$('shopAdd').onclick=addShop;
+$('shopInput').onkeydown=e=>{if(e.key==='Enter')addShop()};
+$('shopList').onchange=e=>{const i=e.target.dataset.sc;if(i!=null){db.shopping[i].done=e.target.checked;save()}};
+$('shopList').onclick=e=>{const b=e.target.closest('[data-sd]');if(b){db.shopping.splice(+b.dataset.sd,1);save()}};
+$('shopClear').onclick=()=>{db.shopping=(db.shopping||[]).filter(x=>!x.done);save()};
+
+/* --- Liga tudo ao render existente --- */
+function renderExtras(){
+  $('editFastWrap').classList.toggle('hidden',!db.fastStart);
+  if(!db.fastStart)$('editFastBox').classList.add('hidden');
+  renderCalendar();renderShop();renderMenuOverview();
+}
+const _render=render;
+render=function(){_render();renderExtras()};
+renderMenuDays();loadMenuInputs();render();
+})();
+</script></body></html>
